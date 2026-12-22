@@ -12,7 +12,7 @@
         this.ctx = new AudioCtx();
       }
       if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
+        this.ctx.resume().catch(() => { });
       }
     },
 
@@ -984,11 +984,11 @@
       this.clearConnectTimer();
       setLobbyBusy(false);
       if (this.conn) {
-        try { this.conn.close(); } catch {}
+        try { this.conn.close(); } catch { }
         this.conn = null;
       }
       if (this.peer) {
-        try { this.peer.destroy(); } catch {}
+        try { this.peer.destroy(); } catch { }
         this.peer = null;
       }
       this.isHost = false;
@@ -1019,7 +1019,7 @@
       peer.on('open', () => {
         this.clearConnectTimer();
         setLobbyBusy(false);
-        this.setConnState('connected', 'PeerJS Ready • Waiting');
+        this.setConnState('connected', 'Ready • Waiting');
         clearOnlineError();
         $('online-controls').classList.add('hidden');
         $('online-waiting-box').classList.remove('hidden');
@@ -1038,7 +1038,7 @@
 
       peer.on('disconnected', () => {
         if (this.peer && !this.peer.destroyed) {
-          try { this.peer.reconnect(); } catch {}
+          try { this.peer.reconnect(); } catch { }
         }
       });
 
@@ -1087,7 +1087,7 @@
 
       peer.on('disconnected', () => {
         if (this.peer && !this.peer.destroyed) {
-          try { this.peer.reconnect(); } catch {}
+          try { this.peer.reconnect(); } catch { }
         }
       });
 
@@ -1380,7 +1380,7 @@
     $('arena-online-status').classList.add('hidden');
     Net.setConnState(
       typeof window.Peer === 'function' ? 'connected' : 'offline',
-      typeof window.Peer === 'function' ? 'PeerJS Ready' : 'PeerJS Unavailable'
+      typeof window.Peer === 'function' ? 'Ready' : 'Unavailable'
     );
     showScreen('online');
   }
@@ -1642,7 +1642,7 @@
   $('btn-copy-code').addEventListener('click', () => {
     const code = $('waiting-room-code').textContent;
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(code).catch(() => {});
+      navigator.clipboard.writeText(code).catch(() => { });
     }
     $('btn-copy-code').textContent = 'Copied!';
     setTimeout(() => ($('btn-copy-code').textContent = 'Copy Code'), 1500);
@@ -1653,7 +1653,7 @@
     const url = new URL(window.location.href);
     url.searchParams.set('join', code);
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(url.toString()).catch(() => {});
+      navigator.clipboard.writeText(url.toString()).catch(() => { });
     }
     $('btn-copy-link').textContent = 'Link Copied!';
     setTimeout(() => ($('btn-copy-link').textContent = 'Copy Invite Link'), 1500);
