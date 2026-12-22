@@ -148,15 +148,15 @@
             <stop offset="100%" stop-color="#c97d54"/>
           </linearGradient>
           <linearGradient id="${cuffGrad}" x1="36" y1="92" x2="82" y2="110" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#10b981"/>
-            <stop offset="100%" stop-color="#047857"/>
+            <stop offset="0%" stop-color="#3f3f46"/>
+            <stop offset="100%" stop-color="#18181b"/>
           </linearGradient>
         </defs>
 
         <!-- Wrist & Sporty Cuff -->
         <path d="M40 88 L76 88 L74 102 L42 102 Z" fill="url(#${shadowGrad})" stroke="${stroke}" stroke-width="1.5"/>
-        <rect x="38" y="96" width="40" height="13" rx="5" fill="url(#${cuffGrad})" stroke="#064e3b" stroke-width="1.5"/>
-        <line x1="44" y1="102.5" x2="72" y2="102.5" stroke="#a7f3d0" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+        <rect x="38" y="96" width="40" height="13" rx="5" fill="url(#${cuffGrad})" stroke="#52525b" stroke-width="1.5"/>
+        <line x1="44" y1="102.5" x2="72" y2="102.5" stroke="#d4d4d8" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
 
         <!-- Extended fingers sit behind the palm -->
         ${up.index ? indexEl : ''}
