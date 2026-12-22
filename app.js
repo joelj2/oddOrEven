@@ -279,12 +279,14 @@
     } else if (state.mode === 'online') {
       labelP1.textContent = 'Your Display Name';
       if (inputP1.value === 'Team Alpha') inputP1.value = 'Player 1';
+      $('setup-options-grid').classList.add('hidden');
       groupP2Name.classList.add('hidden');
       groupDiff.classList.add('hidden');
       groupTeamSize.classList.add('hidden');
       groupOppType.classList.add('hidden');
       $('btn-start-match').innerHTML = 'Enter Online Lobby <span aria-hidden="true">→</span>';
     } else {
+      $('setup-options-grid').classList.remove('hidden');
       labelP1.textContent = 'Team 1 Name';
       labelP2.textContent = 'Team 2 Name';
       if (inputP1.value === 'Player 1') inputP1.value = 'Team Alpha';
@@ -296,6 +298,43 @@
       $('btn-start-match').innerHTML = 'Start Toss <span aria-hidden="true">→</span>';
     }
   }
+
+  // Also ensure Solo mode unhides setup-options-grid
+  const origSyncLobby = syncLobbyUI;
+  syncLobbyUI = function () {
+    if (state.mode === 'solo') {
+      $('setup-options-grid').classList.remove('hidden');
+    }
+    origSyncLobby();
+  };
+
+  // Profile Avatar & Name Persistence
+  const avatarBtns = document.querySelectorAll('.avatar-btn');
+  const avatarPreview = $('profile-avatar-preview');
+
+  function setAvatar(emoji) {
+    avatarPreview.textContent = emoji;
+    avatarBtns.forEach((b) => b.classList.toggle('selected', b.dataset.avatar === emoji));
+    try { localStorage.setItem('odd_even_avatar', emoji); } catch {}
+  }
+
+  avatarBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      Sound.play('click');
+      setAvatar(btn.dataset.avatar);
+    });
+  });
+
+  inputP1.addEventListener('input', () => {
+    try { localStorage.setItem('odd_even_name', inputP1.value); } catch {}
+  });
+
+  try {
+    const savedName = localStorage.getItem('odd_even_name');
+    const savedAvatar = localStorage.getItem('odd_even_avatar');
+    if (savedName) inputP1.value = savedName;
+    if (savedAvatar) setAvatar(savedAvatar);
+  } catch {}
 
   modeCards.forEach((card) => {
     card.addEventListener('click', () => {

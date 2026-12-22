@@ -50,6 +50,28 @@
         </p>
       </section>
 
+      <!-- Player Profile Card (First!) -->
+      <section class="profile-card glass-card" aria-label="Your Profile">
+        <div class="profile-row">
+          <div class="profile-avatar-badge" id="profile-avatar-preview" aria-hidden="true">🏏</div>
+          <div class="input-group profile-name-group">
+            <label for="input-p1-name" id="label-p1-name">Your Name</label>
+            <input id="input-p1-name" type="text" maxlength="18" value="Player 1" placeholder="Enter your name" />
+          </div>
+          <div class="avatar-picker-wrap">
+            <span class="avatar-picker-label">Avatar</span>
+            <div class="avatar-picker" id="avatar-picker" role="group" aria-label="Choose Avatar">
+              <button class="avatar-btn selected" data-avatar="🏏" type="button">🏏</button>
+              <button class="avatar-btn" data-avatar="⚡" type="button">⚡</button>
+              <button class="avatar-btn" data-avatar="🔥" type="button">🔥</button>
+              <button class="avatar-btn" data-avatar="👑" type="button">👑</button>
+              <button class="avatar-btn" data-avatar="🦁" type="button">🦁</button>
+              <button class="avatar-btn" data-avatar="🎯" type="button">🎯</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="mode-grid" aria-label="Game Modes">
         <button class="mode-card selected" data-mode="solo" type="button">
           <div class="mode-top">
@@ -79,14 +101,9 @@
         </button>
       </section>
 
-      <!-- Setup Panel -->
+      <!-- Match Options Panel -->
       <section class="setup-card glass-card">
-        <div class="setup-grid">
-          <div class="input-group">
-            <label for="input-p1-name" id="label-p1-name">Your Name</label>
-            <input id="input-p1-name" type="text" maxlength="18" value="Player 1" placeholder="Enter name" />
-          </div>
-
+        <div class="setup-grid" id="setup-options-grid">
           <div class="input-group" id="group-p2-name">
             <label for="input-p2-name" id="label-p2-name">Opponent Name</label>
             <input id="input-p2-name" type="text" maxlength="18" value="Striker AI" placeholder="Enter name" />
