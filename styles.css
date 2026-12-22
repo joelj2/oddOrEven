@@ -1703,6 +1703,10 @@ select {
 }
 
 @media (max-width: 600px) {
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+
   .glass-card {
     border-radius: var(--radius-lg);
   }
